@@ -1,0 +1,165 @@
+;/////////////////////////////////////////////////////////////////////////////////
+;// Code Generator: BoostC Compiler - http://www.sourceboost.com
+;// Version       : 7.03
+;// License Type  : Pro License
+;// Limitations   : PIC18 max code size:Unlimited, max RAM banks:Unlimited
+;/////////////////////////////////////////////////////////////////////////////////
+
+	ORG 0x00000000
+0000  EF57F000  	GOTO	_startup
+	ORG 0x00000008
+0008  EF7CF000  	GOTO	interrupt
+	ORG 0x0000000C
+000C            delay_ms_00000
+000C            ; { delay_ms ; function begin
+000C  5225      	MOVF delay_ms_00000_arg_del, F
+000E  0000      	NOP
+0010  E101      	BNZ	label1
+0012  0012      	RETURN
+0014            label1
+0014  0EF9      	MOVLW 0xF9
+0016            label2
+0016  0000      	NOP
+0018  0000      	NOP
+001A  0000      	NOP
+001C  0000      	NOP
+001E  0000      	NOP
+0020  0000      	NOP
+0022  0000      	NOP
+0024  0000      	NOP
+0026  0000      	NOP
+0028  0000      	NOP
+002A  0000      	NOP
+002C  0000      	NOP
+002E  0FFF      	ADDLW 0xFF
+0030  A4D8      	BTFSS STATUS,Z
+0032  D7F1      	BRA	label2
+0034  0000      	NOP
+0036  0000      	NOP
+0038  0000      	NOP
+003A  0000      	NOP
+003C  0000      	NOP
+003E  0000      	NOP
+0040  0000      	NOP
+0042  0000      	NOP
+0044  0000      	NOP
+0046  0000      	NOP
+0048  0000      	NOP
+004A  0000      	NOP
+004C  0000      	NOP
+004E  2E25      	DECFSZ delay_ms_00000_arg_del, F
+0050  D7E1      	BRA	label1
+0052  0012      	RETURN
+0054            ; } delay_ms function end
+
+	ORG 0x00000054
+0054            delay_s_00000
+0054            ; { delay_s ; function begin
+0054            label3
+0054  0EFA      	MOVLW 0xFA
+0056  6E25      	MOVWF delay_ms_00000_arg_del
+0058  EC06F000  	CALL delay_ms_00000
+005C  0EFA      	MOVLW 0xFA
+005E  6E25      	MOVWF delay_ms_00000_arg_del
+0060  EC06F000  	CALL delay_ms_00000
+0064  0EFA      	MOVLW 0xFA
+0066  6E25      	MOVWF delay_ms_00000_arg_del
+0068  EC06F000  	CALL delay_ms_00000
+006C  0EFA      	MOVLW 0xFA
+006E  6E25      	MOVWF delay_ms_00000_arg_del
+0070  EC06F000  	CALL delay_ms_00000
+0074  2E24      	DECFSZ delay_s_00000_arg_del, F
+0076  D7EE      	BRA	label3
+0078  0012      	RETURN
+007A            ; } delay_s function end
+
+	ORG 0x0000007A
+007A            main
+007A            ; { main ; function begin
+007A  0E0F      	MOVLW 0x0F
+007C  6EC1      	MOVWF gbl_adcon1
+007E            label4
+007E  0E01      	MOVLW 0x01
+0080  6E24      	MOVWF delay_s_00000_arg_del
+0082  EC2AF000  	CALL delay_s_00000
+0086  0EFB      	MOVLW 0xFB
+0088  1494      	ANDWF gbl_trisc, W
+008A  6E94      	MOVWF gbl_trisc
+008C  0EFB      	MOVLW 0xFB
+008E  1482      	ANDWF gbl_portc, W
+0090  6E82      	MOVWF gbl_portc
+0092  0E01      	MOVLW 0x01
+0094  6E24      	MOVWF delay_s_00000_arg_del
+0096  EC2AF000  	CALL delay_s_00000
+009A  0EFB      	MOVLW 0xFB
+009C  1494      	ANDWF gbl_trisc, W
+009E  6E94      	MOVWF gbl_trisc
+00A0  0EFB      	MOVLW 0xFB
+00A2  1482      	ANDWF gbl_portc, W
+00A4  6E24      	MOVWF CompTempVar2185
+00A6  0E04      	MOVLW 0x04
+00A8  1024      	IORWF CompTempVar2185, W
+00AA  6E82      	MOVWF gbl_portc
+00AC  D7E8      	BRA	label4
+00AE            ; } main function end
+
+	ORG 0x000000AE
+00AE            _startup
+00AE  0ED5      	MOVLW 0xD5
+00B0  6E05      	MOVWF gbl_14_LSR
+00B2  0EC4      	MOVLW 0xC4
+00B4  6E06      	MOVWF gbl_14_LSR+D'1'
+00B6  0EBB      	MOVLW 0xBB
+00B8  6E07      	MOVWF gbl_14_LSR+D'2'
+00BA  0EDC      	MOVLW 0xDC
+00BC  6E08      	MOVWF gbl_14_LSR+D'3'
+00BE  6A09      	CLRF gbl_15_gbl_aSig
+00C0  6A0A      	CLRF gbl_15_gbl_aSig+D'1'
+00C2  6A0B      	CLRF gbl_15_gbl_aSig+D'2'
+00C4  6A0C      	CLRF gbl_15_gbl_aSig+D'3'
+00C6  6A0D      	CLRF gbl_15_gbl_bSig
+00C8  6A0E      	CLRF gbl_15_gbl_bSig+D'1'
+00CA  6A0F      	CLRF gbl_15_gbl_bSig+D'2'
+00CC  6A10      	CLRF gbl_15_gbl_bSig+D'3'
+00CE  6A11      	CLRF gbl_15_gbl_zSig
+00D0  6A12      	CLRF gbl_15_gbl_zSig+D'1'
+00D2  6A13      	CLRF gbl_15_gbl_zSig+D'2'
+00D4  6A14      	CLRF gbl_15_gbl_zSig+D'3'
+00D6  6A1E      	CLRF gbl_15_gbl_aExp
+00D8  6A1F      	CLRF gbl_15_gbl_bExp
+00DA  6A19      	CLRF gbl_15_gbl_zExp
+00DC  6A1A      	CLRF gbl_15_gbl_zExp+D'1'
+00DE  6A20      	CLRF gbl_15_gbl_aSign
+00E0  6A21      	CLRF gbl_15_gbl_bSign
+00E2  6A22      	CLRF gbl_15_gbl_zSign
+00E4  6A23      	CLRF gbl_15_gbl_zSigZero
+00E6  6A15      	CLRF gbl_15_gbl_ret
+00E8  6A16      	CLRF gbl_15_gbl_ret+D'1'
+00EA  6A17      	CLRF gbl_15_gbl_ret+D'2'
+00EC  6A18      	CLRF gbl_15_gbl_ret+D'3'
+00EE  6A1C      	CLRF gbl_float_rounding_mode
+00F0  6A1D      	CLRF gbl_float_exception_flags
+00F2  6A1B      	CLRF gbl_float_detect_tininess
+00F4  EF3DF000  	GOTO	main
+	ORG 0x000000F8
+00F8            interrupt
+00F8            ; { interrupt ; function begin
+00F8  CFEAF001  	MOVFF FSR0H,  Int1Context
+00FC  CFE9F002  	MOVFF FSR0L,  Int1Context+D'1'
+0100  CFF4F003  	MOVFF PRODH,  Int1Context+D'2'
+0104  CFF3F004  	MOVFF PRODL,  Int1Context+D'3'
+0108  C004FFF3  	MOVFF Int1Context+D'3',  PRODL
+010C  C003FFF4  	MOVFF Int1Context+D'2',  PRODH
+0110  C002FFE9  	MOVFF Int1Context+D'1',  FSR0L
+0114  C001FFEA  	MOVFF Int1Context,  FSR0H
+0118  0011      	RETFIE 1
+011A            ; } interrupt function end
+
+	ORG 0x00300000
+300000  C2FF      	DW 0xC2FF
+300002  1F1F      	DW 0x1F1F
+300004  86FF      	DW 0x86FF
+300006  FFC5      	DW 0xFFC5
+300008  C00F      	DW 0xC00F
+30000A  E00F      	DW 0xE00F
+30000C  400F      	DW 0x400F

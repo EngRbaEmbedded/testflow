@@ -1,0 +1,9 @@
+// SourceBoost Linker Function Resource Usage Dump
+
+#GLOBAL:"global",line = 0,ram = 35.0,rom = 0;
+main(void):"d:\users\antonio\Desktop\testflow\testando.c",line = 197,ram = 1.0,rom = 52;
+interrupt(void):"d:\users\antonio\Desktop\testflow\testando.c",line = 241,ram = 0.0,rom = 34;
+delay_ms(unsigned char):"NoSourceFile",line = 0,ram = 0.0,rom = 72;
+delay_s(unsigned char):"NoSourceFile",line = 0,ram = 1.0,rom = 38;
+_startup(void):"NoSourceFile",line = 0,ram = 0.0,rom = 74;
+#HEAP_BLOCK: 0, 38, 1498;
